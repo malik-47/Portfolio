@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Irfan Sajjad — Frontend Developer and UI Designer building modern, responsive, high-converting websites and web experiences." />
+    <meta name="keywords"
+        content="Irfan Sajjad, frontend developer, web designer, portfolio, UI designer, responsive websites" />
+    <meta name="author" content="Irfan Sajjad" />
+    <title>Irfan Sajjad | Frontend Developer & UI Designer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <style>
+        
+    :root {
+      --primary: #2563eb;
+      --primary-soft: rgba(37, 99, 235, 0.12);
+      --secondary: #10b981;
+      --dark: #0f172a;
+      --text: #1e293b;
+      --muted: #64748b;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: rgba(148, 163, 184, 0.22);
+      --shadow: 0 20px 60px rgba(2, 6, 23, 0.08);
+      --shadow-lg: 0 30px 80px rgba(2, 6, 23, 0.14);
+      --radius: 24px;
+      --radius-sm: 18px;
+      --gradient: linear-gradient(135deg, #eff6ff 0%, #ffffff 45%, #ecfeff 100%);
+    }
+
+    [data-bs-theme="dark"] {
+      --primary: #60a5fa;
+      --primary-soft: rgba(96, 165, 250, 0.16);
+      --secondary: #34d399;
+      --dark: #e5eefc;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --surface: #0f172a;
+      --surface-2: #111827;
+      --border: rgba(148, 163, 184, 0.18);
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
+      --shadow-lg: 0 30px 80px rgba(0, 0, 0, 0.36);
+      --gradient: linear-gradient(135deg, #0f172a 0%, #111827 45%, #0b1120 100%);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--surface);
+      overflow-x: hidden;
+    }
+
+    section { padding: 100px 0; }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .45rem .9rem;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: .85rem;
+      letter-spacing: .02em;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900;
+      color: var(--dark);
+      margin-top: 1rem;
+      margin-bottom: .85rem;
+    }
+
+    .section-subtitle {
+      max-width: 720px;
+      color: var(--muted);
+      margin: 0 auto;
+      font-size: 1.02rem;
+    }
+
+    .navbar {
+      padding: .9rem 0;
+      background: rgba(255,255,255,0.72) !important;
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid transparent;
+      transition: .25s ease;
+    }
+
+    [data-bs-theme="dark"] .navbar {
+      background: rgba(15, 23, 42, 0.72) !important;
+    }
+
+    .navbar.scrolled {
+      border-color: var(--border);
+      box-shadow: 0 10px 30px rgba(2,6,23,.05);
+    }
+
+    .navbar-brand {
+      font-weight: 900;
+      color: var(--dark) !important;
+      letter-spacing: -.02em;
+    }
+
+    .nav-link {
+      color: var(--muted) !important;
+      font-weight: 600;
+      position: relative;
+    }
+
+    .nav-link.active,
+    .nav-link:hover {
+      color: var(--primary) !important;
+    }
+
+    .nav-link.active::after {
+      content: "";
+      position: absolute;
+      left: .75rem;
+      right: .75rem;
+      bottom: -.1rem;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--primary);
+    }
+
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid transparent;
+    }
+    .btn-soft:hover { background: var(--primary); color: #fff; }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      background: var(--gradient);
+      overflow: hidden;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(40px);
+      opacity: .5;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 280px;
+      height: 280px;
+      background: rgba(37, 99, 235, 0.18);
+      top: 10%;
+      right: -60px;
+    }
+
+    .hero::after {
+      width: 220px;
+      height: 220px;
+      background: rgba(16, 185, 129, 0.16);
+      bottom: 8%;
+      left: -50px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      padding: .7rem 1rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,.8);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-weight: 700;
+      box-shadow: var(--shadow);
+    }
+
+    [data-bs-theme="dark"] .hero-badge { background: rgba(15, 23, 42, 0.8); }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 6vw, 5.3rem);
+      font-weight: 900;
+      line-height: 1.02;
+      letter-spacing: -.04em;
+      color: var(--dark);
+      margin: 1rem 0 1.2rem;
+    }
+
+    .hero-lead {
+      max-width: 660px;
+      color: var(--muted);
+      font-size: 1.08rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-proof {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .proof-card,
+    .glass-card,
+    .service-card,
+    .project-card,
+    .testimonial,
+    .contact-card,
+    .timeline-card,
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .proof-card {
+      padding: 1rem 1rem 1.1rem;
+    }
+
+    .proof-card .number {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--dark);
+    }
+
+    .proof-card .label { color: var(--muted); font-size: .92rem; }
+
+    .glass-card {
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .profile-avatar {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 6px solid rgba(255,255,255,.8);
+      box-shadow: 0 20px 40px rgba(37,99,235,.22);
+    }
+
+    [data-bs-theme="dark"] .profile-avatar {
+      border-color: rgba(255,255,255,.06);
+    }
+
+    .availability-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--secondary);
+      box-shadow: 0 0 0 8px rgba(52, 211, 153, 0.14);
+      animation: pulse 1.9s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.15); opacity: .7; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .icon-box {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 1.35rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .service-card,
+    .timeline-card,
+    .skill-card,
+    .testimonial,
+    .contact-card {
+      padding: 1.7rem;
+      height: 100%;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+
+    .service-card:hover,
+    .project-card:hover,
+    .timeline-card:hover,
+    .skill-card:hover,
+    .testimonial:hover,
+    .contact-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(37, 99, 235, 0.25);
+    }
+
+    .skill-pill {
+      display: inline-block;
+      padding: .7rem 1rem;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      margin: .35rem;
+      border: 1px solid transparent;
+      transition: .2s ease;
+    }
+
+    .skill-pill:hover {
+      transform: translateY(-2px);
+      border-color: rgba(37,99,235,.25);
+    }
+
+    .skill-progress {
+      height: 10px;
+      background: rgba(148, 163, 184, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .skill-progress > span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      width: 0;
+      transition: width 1.2s ease;
+    }
+
+    .stats-wrap {
+      background: linear-gradient(135deg, #0f172a, #111827);
+      border-radius: 32px;
+      padding: 2.2rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .stat-card {
+      text-align: center;
+      color: #fff;
+      padding: 1rem;
+    }
+
+    .stat-number {
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: .55rem;
+    }
+
+    .stat-label { color: rgba(255,255,255,.72); }
+
+    .project-toolbar {
+      display: flex;
+      gap: .75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: .75rem 1.1rem;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: .2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .project-card {
+      overflow: hidden;
+      transition: .3s ease;
+      height: 100%;
+    }
+
+    .project-thumb {
+      height: 240px;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .project-body { padding: 1.5rem; }
+
+    .project-meta {
+      display: flex;
+      gap: .5rem;
+      flex-wrap: wrap;
+      margin: .85rem 0 1rem;
+    }
+
+    .project-tag {
+      font-size: .8rem;
+      padding: .45rem .7rem;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .timeline-list {
+      position: relative;
+      padding-left: 1rem;
+    }
+
+    .timeline-list::before {
+      content: "";
+      position: absolute;
+      left: .2rem;
+      top: .4rem;
+      bottom: .4rem;
+      width: 2px;
+      background: linear-gradient(var(--primary), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 1.6rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -.02rem;
+      top: .42rem;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 0 8px var(--primary-soft);
+    }
+
+    .testimonial-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 900;
+    }
+
+    .contact-info {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .contact-info-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: rgba(255,255,255,.02);
+    }
+
+    .form-control,
+    .form-select {
+      padding: .95rem 1rem;
+      border-radius: 16px;
+      border-color: var(--border);
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: none !important;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      border-color: var(--primary);
+    }
+
+    .footer {
+      background: #020617;
+      color: rgba(255,255,255,.8);
+      padding: 70px 0 30px;
+    }
+
+    .social-link {
+      width: 46px;
+      height: 46px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 50%;
+      text-decoration: none;
+      background: rgba(255,255,255,.08);
+      color: #fff;
+      transition: .2s ease;
+    }
+
+    .social-link:hover {
+      background: var(--primary);
+      color: #fff;
+      transform: translateY(-3px);
+    }
+
+    .back-to-top {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: .25s ease;
+      z-index: 999;
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 991.98px) {
+      .hero { padding-top: 6rem; }
+      .hero-proof { grid-template-columns: 1fr; }
+      .nav-link.active::after { display: none; }
+    }
+  
+    </style>
+
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="100" tabindex="0">
+
+    <nav id="mainNav" class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">Irfan Sajjad</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    <li class="nav-item ms-lg-2"><button id="themeToggle" class="btn btn-soft rounded-pill px-3"
+                            type="button"><i class="fa-solid fa-moon me-2"></i>Theme</button></li>
+                    <li class="nav-item ms-lg-2"><a class="btn btn-primary rounded-pill px-4" href="#contact">Hire
+                            Me</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero" id="home">
+        <div class="container position-relative">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-7" data-aos="fade-right">
+                    <span class="hero-badge">
+                        <span class="availability-dot"></span>
+                        Available for freelance projects
+                    </span>
+                    <h1 class="hero-title">I build <span class="text-primary">modern websites</span> that look premium
+                        and convert better.</h1>
+                    <p class="hero-lead">I'm Irfan Sajjad, a frontend developer and UI designer focused on responsive
+                        websites, portfolio experiences, landing pages, and clean interfaces that help brands stand out
+                        online.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#projects" class="btn btn-primary btn-lg rounded-pill px-4">Explore My Work</a>
+                        <a href="#contact" class="btn btn-outline-primary btn-lg rounded-pill px-4">Start a Project</a>
+                        <a href="image/Irfan_Sajjad_CV.pdf" class="btn btn-soft btn-lg rounded-pill px-4" download><i
+                                class="fa-solid fa-download me-2"></i>Download CV</a>
+                    </div>
+                    <div class="hero-proof">
+                        <div class="proof-card reveal">
+                            <div class="number"><span class="counter" data-target="25">0</span>+</div>
+                            <div class="label">Projects Delivered</div>
+                        </div>
+                        <div class="proof-card reveal">
+                            <div class="number"><span class="counter" data-target="15">0</span>+</div>
+                            <div class="label">Happy Clients</div>
+                        </div>
+                        <div class="proof-card reveal">
+                            <div class="number"><span class="counter" data-target="3">0</span>+</div>
+                            <div class="label">Years Experience</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5" data-aos="fade-left">
+                    <div class="glass-card text-center">
+                        <img class="profile-avatar mb-4" src="./image/ChatGPT Image Mar 18, 2026, 02_18_50 PM.png"
+                            alt="Portrait of Irfan Sajjad" loading="eager">
+                        <h3 class="fw-bold mb-1 text-capitalize">Irfan Sajjad</h3>
+                        <p class="text-secondary-emphasis mb-4">Frontend Developer • UI Designer • Freelancer</p>
+                        <div class="row g-3 text-start">
+                            <div class="col-6">
+                                <div class="p-3 rounded-4 border h-100">
+                                    <small class="text-muted d-block mb-1">Speciality</small>
+                                    <strong>UI + Frontend</strong>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="p-3 rounded-4 border h-100">
+                                    <small class="text-muted d-block mb-1">Location</small>
+                                    <strong>Pakistan</strong>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="p-3 rounded-4 border d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <small class="text-muted d-block mb-1">Project turnaround</small>
+                                        <strong>Fast, responsive, detail-focused</strong>
+                                    </div>
+                                    <i class="fa-solid fa-bolt text-warning fs-4"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="about">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="section-kicker">About Me</span>
+                <h2 class="section-title">Design thinking with development precision</h2>
+                <p class="section-subtitle">I create polished digital experiences that combine visual clarity, strong
+                    performance, and user-friendly interaction patterns.</p>
+            </div>
+
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6" data-aos="zoom-in">
+                    <img src="./image/about.avif" class="img-fluid rounded-5 shadow-lg"
+                        alt="Irfan Sajjad working on web design" loading="lazy">
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <h3 class="fw-bold mb-3">I help startups, brands, and personal businesses launch stronger online
+                        identities.</h3>
+                    <p class="text-muted">My work focuses on responsive web design, landing pages, frontend development,
+                        and interface systems that feel smooth, modern, and professional across devices.</p>
+                    <p class="text-muted">From concept to polished launch, I care about usability, consistency, visual
+                        hierarchy, and performance — not just how a site looks, but how well it works for real users.
+                    </p>
+                    <div class="mt-4">
+                        <span class="skill-pill">HTML5</span>
+                        <span class="skill-pill">CSS3</span>
+                        <span class="skill-pill">Bootstrap</span>
+                        <span class="skill-pill">JavaScript</span>
+                        <span class="skill-pill">Responsive Design</span>
+                        <span class="skill-pill">UI/UX Design</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="bg-body-tertiary">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="section-kicker">Services</span>
+                <h2 class="section-title">What I can build for you</h2>
+                <p class="section-subtitle">From sleek landing pages to full portfolio websites, I design and develop
+                    interfaces that feel premium and perform well.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="0">
+                    <div class="service-card">
+                        <div class="icon-box"><i class="fa-solid fa-pen-ruler"></i></div>
+                        <h5 class="fw-bold">Web Design</h5>
+                        <p class="text-muted mb-0">Modern layouts, consistent branding, better spacing, and clean visual
+                            hierarchy tailored to your audience.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-card">
+                        <div class="icon-box"><i class="fa-solid fa-code"></i></div>
+                        <h5 class="fw-bold">Frontend Development</h5>
+                        <p class="text-muted mb-0">Responsive websites built with semantic HTML, CSS, Bootstrap, and
+                            JavaScript for solid performance.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-card">
+                        <div class="icon-box"><i class="fa-solid fa-rocket"></i></div>
+                        <h5 class="fw-bold">Landing Pages</h5>
+                        <p class="text-muted mb-0">Conversion-focused pages crafted to showcase products, generate
+                            leads, and support campaigns.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-card">
+                        <div class="icon-box"><i class="fa-solid fa-gauge-high"></i></div>
+                        <h5 class="fw-bold">Optimization</h5>
+                        <p class="text-muted mb-0">Improved UX, cleaner interactions, lighter pages, and better
+                            structure for a faster user experience.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container" data-aos="fade-up">
+            <div class="stats-wrap">
+                <div class="row g-4">
+                    <div class="col-6 col-lg-3">
+                        <div class="stat-card">
+                            <div class="stat-number"><span class="counter" data-target="27">0</span>+</div>
+                            <div class="stat-label">Projects Completed</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="stat-card">
+                            <div class="stat-number"><span class="counter" data-target="18">0</span>+</div>
+                            <div class="stat-label">Happy Clients</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="stat-card">
+                            <div class="stat-number"><span class="counter" data-target="4">0</span>+</div>
+                            <div class="stat-label">Years Experience</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="stat-card">
+                            <div class="stat-number"><span class="counter" data-target="100">0</span>%</div>
+                            <div class="stat-label">Responsive Design</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="section-kicker">Portfolio</span>
+                <h2 class="section-title">Featured projects</h2>
+                <p class="section-subtitle">A selection of website experiences designed to build trust, improve
+                    presentation, and support conversions.</p>
+            </div>
+
+            <div class="project-toolbar" data-aos="fade-up">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="business">Business</button>
+                <button class="filter-btn" data-filter="portfolio">Portfolio</button>
+                <button class="filter-btn" data-filter="ecommerce">E-Commerce</button>
+            </div>
+
+            <div class="row g-4" id="projectGrid">
+                <div class="col-md-6 col-lg-4 project-item" data-category="business" data-aos="fade-up">
+                    <div class="project-card">
+                        <img src="./image/business.avif" class="project-thumb" alt="Corporate website homepage preview"
+                            loading="lazy">
+                        <div class="project-body">
+                            <span class="badge text-bg-primary rounded-pill mb-3">Business</span>
+                            <h5 class="fw-bold">Corporate Website</h5>
+                            <p class="text-muted">A sleek multi-section business site designed to build trust and
+                                generate leads.</p>
+                            <div class="project-meta">
+                                <span class="project-tag">Bootstrap</span>
+                                <span class="project-tag">Responsive</span>
+                                <span class="project-tag">Lead Gen</span>
+                            </div>
+                            <div class="d-flex gap-3">
+                                <a href="#" class="text-decoration-none fw-semibold">Live Demo <i
+                                        class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+                                <a href="#" class="text-decoration-none fw-semibold text-muted">Case Study</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 project-item" data-category="portfolio" data-aos="fade-up"
+                    data-aos-delay="100">
+                    <div class="project-card">
+                        <img src="./image/personal.avif" class="project-thumb" alt="Personal brand website preview"
+                            loading="lazy">
+                        <div class="project-body">
+                            <span class="badge text-bg-dark rounded-pill mb-3">Portfolio</span>
+                            <h5 class="fw-bold">Personal Brand Site</h5>
+                            <p class="text-muted">A modern portfolio with strong visual identity, smooth flow, and clean
+                                presentation.</p>
+                            <div class="project-meta">
+                                <span class="project-tag">UI Design</span>
+                                <span class="project-tag">AOS</span>
+                                <span class="project-tag">Branding</span>
+                            </div>
+                            <div class="d-flex gap-3">
+                                <a href="#" class="text-decoration-none fw-semibold">Live Demo <i
+                                        class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+                                <a href="#" class="text-decoration-none fw-semibold text-muted">Case Study</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 project-item" data-category="ecommerce" data-aos="fade-up"
+                    data-aos-delay="200">
+                    <div class="project-card">
+                        <img src="./image/cooperate project.avif" class="project-thumb"
+                            alt="Product landing page preview" loading="lazy">
+                        <div class="project-body">
+                            <span class="badge text-bg-success rounded-pill mb-3">E-Commerce</span>
+                            <h5 class="fw-bold">Product Landing Page</h5>
+                            <p class="text-muted">A conversion-focused page designed to present products clearly and
+                                drive action.</p>
+                            <div class="project-meta">
+                                <span class="project-tag">Sales Page</span>
+                                <span class="project-tag">UX</span>
+                                <span class="project-tag">Mobile-first</span>
+                            </div>
+                            <div class="d-flex gap-3">
+                                <a href="#" class="text-decoration-none fw-semibold">Live Demo <i
+                                        class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+                                <a href="#" class="text-decoration-none fw-semibold text-muted">Case Study</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="bg-body-tertiary">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="section-kicker">Experience & Skills</span>
+                <h2 class="section-title">A stronger professional story</h2>
+                <p class="section-subtitle">This section makes the portfolio feel more advanced by showing your process,
+                    strengths, and growth.</p>
+            </div>
+
+            <div class="row g-4 align-items-start">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="timeline-card">
+                        <h4 class="fw-bold mb-4">Professional Journey</h4>
+                        <div class="timeline-list">
+                            <div class="timeline-item">
+                                <small class="text-primary fw-bold">2026 — Present</small>
+                                <h6 class="fw-bold mt-1 mb-1">Freelance Frontend Developer</h6>
+                                <p class="text-muted mb-0">Designing and building responsive websites, portfolio pages,
+                                    and small business sites.</p>
+                            </div>
+                            <div class="timeline-item">
+                                <small class="text-primary fw-bold">2024 — 2025</small>
+                                <h6 class="fw-bold mt-1 mb-1">UI-Focused Web Projects</h6>
+                                <p class="text-muted mb-0">Built polished interfaces using Bootstrap, stronger section
+                                    design, and improved user flows.</p>
+                            </div>
+                            <div class="timeline-item mb-0">
+                                <small class="text-primary fw-bold">2021 — 2024</small>
+                                <h6 class="fw-bold mt-1 mb-1">Started Frontend Development</h6>
+                                <p class="text-muted mb-0">Developed core skills in HTML, CSS, responsive design, and
+                                    JavaScript fundamentals.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="row g-4">
+                        <div class="col-12">
+                            <div class="skill-card">
+                                <div class="d-flex justify-content-between mb-2"><strong>HTML / CSS</strong><span
+                                        class="text-muted">95%</span></div>
+                                <div class="skill-progress"><span data-width="95%"></span></div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="skill-card">
+                                <div class="d-flex justify-content-between mb-2"><strong>Bootstrap / Responsive
+                                        Layouts</strong><span class="text-muted">92%</span></div>
+                                <div class="skill-progress"><span data-width="92%"></span></div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="skill-card">
+                                <div class="d-flex justify-content-between mb-2"><strong>JavaScript</strong><span
+                                        class="text-muted">80%</span></div>
+                                <div class="skill-progress"><span data-width="80%"></span></div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="skill-card">
+                                <div class="d-flex justify-content-between mb-2"><strong>UI / UX Thinking</strong><span
+                                        class="text-muted">88%</span></div>
+                                <div class="skill-progress"><span data-width="88%"></span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="section-kicker">Testimonials</span>
+                <h2 class="section-title">What clients say</h2>
+                <p class="section-subtitle">Social proof adds trust. This layout feels more premium and balanced than
+                    simple text cards.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up">
+                    <div class="testimonial">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="testimonial-avatar">SK</div>
+                            <div>
+                                <h6 class="fw-bold mb-0">Sarah Khan</h6>
+                                <small class="text-muted">Startup Founder</small>
+                            </div>
+                        </div>
+                        <p class="mb-0 text-muted">“Professional, fast, and creative. The final website looked even
+                            better than we imagined.”</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="testimonial">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="testimonial-avatar">AR</div>
+                            <div>
+                                <h6 class="fw-bold mb-0">Ali Raza</h6>
+                                <small class="text-muted">Marketing Consultant</small>
+                            </div>
+                        </div>
+                        <p class="mb-0 text-muted">“Great attention to detail and excellent communication throughout the
+                            project.”</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="testimonial">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="testimonial-avatar">M</div>
+                            <div>
+                                <h6 class="fw-bold mb-0">Mateen</h6>
+                                <small class="text-muted">Creative Director</small>
+                            </div>
+                        </div>
+                        <p class="mb-0 text-muted">“A clean, responsive site delivered on time. Highly recommended for
+                            portfolio and business websites.”</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="bg-body-tertiary">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="section-kicker">Contact</span>
+                <h2 class="section-title">Let’s build something impressive</h2>
+                <p class="section-subtitle">This version includes a stronger contact section, clearer details, and form
+                    validation for a more professional feel.</p>
+            </div>
+
+            <div class="row g-4 align-items-stretch">
+                <div class="col-lg-5" data-aos="fade-right">
+                    <div class="contact-card h-100">
+                        <h4 class="fw-bold mb-4">Project details</h4>
+                        <div class="contact-info">
+                            <div class="contact-info-item">
+                                <div class="icon-box mb-0"><i class="fa-brands fa-whatsapp"></i></div>
+                                <div>
+                                    <div class="fw-bold">WhatsApp</div>
+                                    <a class="text-decoration-none" href="https://wa.me/923036417714"
+                                        target="_blank">+92 303 6417714</a>
+                                </div>
+                            </div>
+                            <div class="contact-info-item">
+                                <div class="icon-box mb-0"><i class="fa-solid fa-envelope"></i></div>
+                                <div>
+                                    <div class="fw-bold">Email</div>
+                                    <a class="text-decoration-none"
+                                        href="mailto:yourname@example.com">malikirfan1522@example.com</a>
+                                </div>
+                            </div>
+                            <div class="contact-info-item">
+                                <div class="icon-box mb-0"><i class="fa-solid fa-location-dot"></i></div>
+                                <div>
+                                    <div class="fw-bold">Location</div>
+                                    <span class="text-muted">Pakistan — Available remotely worldwide</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7" data-aos="fade-left">
+                    <div class="contact-card h-100">
+                        <form id="contactForm" action="https://formspree.io/f/your-form-id" method="POST" novalidate>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Your Name</label>
+                                    <input type="text" class="form-control" name="name" placeholder="Enter your name"
+                                        required>
+                                    <div class="invalid-feedback">Please enter your name.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Email Address</label>
+                                    <input type="email" class="form-control" name="email" placeholder="Enter your email"
+                                        required>
+                                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Project Type</label>
+                                    <select class="form-select" name="projectType" required>
+                                        <option value="">Select project type</option>
+                                        <option>Portfolio Website</option>
+                                        <option>Landing Page</option>
+                                        <option>Business Website</option>
+                                        <option>UI Redesign</option>
+                                    </select>
+                                    <div class="invalid-feedback">Please choose a project type.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Budget Range</label>
+                                    <select class="form-select" name="budget" required>
+                                        <option value="">Select budget</option>
+                                        <option>$100 - $300</option>
+                                        <option>$300 - $700</option>
+                                        <option>$700 - $1500</option>
+                                        <option>$1500+</option>
+                                    </select>
+                                    <div class="invalid-feedback">Please choose a budget range.</div>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">Message</label>
+                                    <textarea class="form-control" name="message" rows="6"
+                                        placeholder="Tell me about your project, goals, and timeline"
+                                        required></textarea>
+                                    <div class="invalid-feedback">Please enter your project details.</div>
+                                </div>
+                                <div
+                                    class="col-12 d-flex flex-wrap gap-3 align-items-center justify-content-between mt-2">
+                                    <small class="text-muted">Replace the Formspree action URL with your real form
+                                        endpoint.</small>
+                                    <button type="submit" class="btn btn-primary btn-lg rounded-pill px-4">Send
+                                        Message</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row align-items-center g-4">
+                <div class="col-md-6">
+                    <h4 class="fw-bold text-white mb-2">Irfan Sajjad</h4>
+                    <p class="mb-0">Designing and building elegant, responsive digital experiences.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="d-flex gap-2 justify-content-md-end mb-3">
+                        <a href="#" class="social-link" aria-label="LinkedIn"><i
+                                class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://wa.me/923036417714" class="social-link" aria-label="WhatsApp"><i
+                                class="fa-brands fa-whatsapp"></i></a>
+                        <a href="#" class="social-link" aria-label="Instagram"><i
+                                class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-link" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                    <small>© 2026 Irfan Sajjad. All rights reserved.</small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+   <script>
+    
+    AOS.init({ duration: 900, once: true, offset: 80 });
+
+    const body = document.body;
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    root.setAttribute('data-bs-theme', savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const current = root.getAttribute('data-bs-theme');
+      const next = current === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-bs-theme', next);
+      localStorage.setItem('theme', next);
+    });
+
+    const navbar = document.querySelector('.navbar');
+    const backToTop = document.getElementById('backToTop');
+
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 10);
+      backToTop.classList.toggle('show', window.scrollY > 500);
+    });
+
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    const revealItems = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealItems.forEach(item => revealObserver.observe(item));
+
+    const counters = document.querySelectorAll('.counter');
+    const counterObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = +el.dataset.target;
+        const duration = 1500;
+        const start = performance.now();
+
+        function update(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          el.textContent = Math.floor(progress * target);
+          if (progress < 1) requestAnimationFrame(update);
+          else el.textContent = target;
+        }
+        requestAnimationFrame(update);
+        observer.unobserve(el);
+      });
+    }, { threshold: 0.4 });
+    counters.forEach(counter => counterObserver.observe(counter));
+
+    const skillBars = document.querySelectorAll('.skill-progress > span');
+    const skillObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.width = entry.target.dataset.width;
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    skillBars.forEach(bar => skillObserver.observe(bar));
+
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectItems = document.querySelectorAll('.project-item');
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        filterButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+        const filter = button.dataset.filter;
+
+        projectItems.forEach(item => {
+          const matches = filter === 'all' || item.dataset.category === filter;
+          item.style.display = matches ? '' : 'none';
+        });
+      });
+    });
+
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', (e) => {
+      if (!form.checkValidity()) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      form.classList.add('was-validated');
+    });
+
+   </script>
+</body>
+
+</html>
